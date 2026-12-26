@@ -26,8 +26,8 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-#ifndef CAN_MOTOR_CONTROLLER_INC_WHEEL_H_
-#define CAN_MOTOR_CONTROLLER_INC_WHEEL_H_
+#ifndef SBROBOTICS_FIRMWARE_INC_WHEEL_H_
+#define SBROBOTICS_FIRMWARE_INC_WHEEL_H_
 #include "constants.h" // for k*
 
 #include <cstdint> // for int Data Types
@@ -181,4 +181,4 @@ private:
    */
   properties properties_;
 };
-#endif // CAN_MOTOR_CONTROLLER_INC_WHEEL_H_
+#endif // SBROBOTICS_FIRMWARE_INC_WHEEL_H_

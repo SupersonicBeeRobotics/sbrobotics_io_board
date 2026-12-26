@@ -26,8 +26,8 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-#ifndef CAN_MOTOR_CONTROLLER_CORE_INC_CAN_PACKT_H_
-#define CAN_MOTOR_CONTROLLER_CORE_INC_CAN_PACKT_H_
+#ifndef SBROBOTICS_FIRMWARE_CORE_INC_CAN_PACKT_H_
+#define SBROBOTICS_FIRMWARE_CORE_INC_CAN_PACKT_H_
 #include "can.h"              // for can_frame_t
 #include "wheel_controller.h" // for WheelController::WheelStatus
 
@@ -183,4 +183,4 @@ CanPackt::UnpackCompressed<can_frame_t, WheelController::WheelStatus>(
 
   return wheel_status;
 }
-#endif // CAN_MOTOR_CONTROLLER_CORE_INC_CAN_PACKT_H_
+#endif // SBROBOTICS_FIRMWARE_CORE_INC_CAN_PACKT_H_

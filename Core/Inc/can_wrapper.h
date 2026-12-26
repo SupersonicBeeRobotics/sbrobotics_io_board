@@ -26,8 +26,8 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-#ifndef CAN_MOTOR_CONTROLLER_CORE_INC_CAN_WRAPPER_H_
-#define CAN_MOTOR_CONTROLLER_CORE_INC_CAN_WRAPPER_H_
+#ifndef SBROBOTICS_FIRMWARE_CORE_INC_CAN_WRAPPER_H_
+#define SBROBOTICS_FIRMWARE_CORE_INC_CAN_WRAPPER_H_
 #include "can.h"
 #include "can_packt.h"        // for CanPackt
 #include "speed_to_pwm.h"     // for SpeedToPwm
@@ -148,4 +148,4 @@ private:
    */
   WheelController::WheelStatus wheel_status;
 };
-#endif // CAN_MOTOR_CONTROLLER_CORE_INC_CAN_WRAPPER_H_
+#endif // SBROBOTICS_FIRMWARE_CORE_INC_CAN_WRAPPER_H_

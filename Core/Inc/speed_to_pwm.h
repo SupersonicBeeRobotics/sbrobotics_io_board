@@ -26,8 +26,8 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-#ifndef CAN_MOTOR_CONTROLLER_CORE_INC_SPEED_TO_PWM_H_
-#define CAN_MOTOR_CONTROLLER_CORE_INC_SPEED_TO_PWM_H_
+#ifndef SBROBOTICS_FIRMWARE_CORE_INC_SPEED_TO_PWM_H_
+#define SBROBOTICS_FIRMWARE_CORE_INC_SPEED_TO_PWM_H_
 #include "constants.h"            // for k*
 #include "stl_helper_functions.h" // for std::prev
 
@@ -110,4 +110,4 @@ public:
 private:
   std::map<double, int> map_;
 };
-#endif // CAN_MOTOR_CONTROLLER_CORE_INC_SPEED_TO_PWM_H_
+#endif // SBROBOTICS_FIRMWARE_CORE_INC_SPEED_TO_PWM_H_

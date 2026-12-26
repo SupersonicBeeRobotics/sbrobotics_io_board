@@ -27,8 +27,8 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-#ifndef CAN_MOTOR_CONTROLLER_CORE_INC_WHEEL_CONTROLLER_H_
-#define CAN_MOTOR_CONTROLLER_CORE_INC_WHEEL_CONTROLLER_H_
+#ifndef SBROBOTICS_FIRMWARE_CORE_INC_WHEEL_CONTROLLER_H_
+#define SBROBOTICS_FIRMWARE_CORE_INC_WHEEL_CONTROLLER_H_
 #include "stl_helper_functions.h" // for std::call_once and std::once_flag
 #include "wheel.h"                // for Wheel
 
@@ -205,4 +205,4 @@ private:
   int64_t delta_signal_counter_{0};
   std::once_flag first_odometry_tick_;
 };
-#endif // CAN_MOTOR_CONTROLLER_CORE_INC_WHEEL_CONTROLLER_H_
+#endif // SBROBOTICS_FIRMWARE_CORE_INC_WHEEL_CONTROLLER_H_

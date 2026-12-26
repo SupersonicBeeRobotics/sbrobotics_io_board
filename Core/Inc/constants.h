@@ -26,8 +26,8 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-#ifndef CAN_MOTOR_CONTROLLER_CORE_INC_CONSTANTS_H_
-#define CAN_MOTOR_CONTROLLER_CORE_INC_CONSTANTS_H_
+#ifndef SBROBOTICS_FIRMWARE_CORE_INC_CONSTANTS_H_
+#define SBROBOTICS_FIRMWARE_CORE_INC_CONSTANTS_H_
 #include <math.h> // for M_PI
 
 namespace internal {
@@ -80,4 +80,4 @@ constexpr auto kCircumferenceMeters{kCircumference / 100.0};
 constexpr auto kCircumferenceMillimeters{kCircumference * 10.0};
 } // namespace wheel
 } // namespace internal
-#endif // CAN_MOTOR_CONTROLLER_CORE_INC_CONSTANTS_H_
+#endif // SBROBOTICS_FIRMWARE_CORE_INC_CONSTANTS_H_
