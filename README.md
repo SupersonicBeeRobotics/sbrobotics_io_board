@@ -14,3 +14,7 @@ Firmware and board design of the IO board: the microcontroller between the robot
 Open the folder in STM32CubeIDE. The target is an STM32F103C8.
 
 > Note: The current revision controls one wheel per board, selected by GPIO, with a custom CAN protocol.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Third-party code in `Drivers/` and STMicroelectronics files in `Core/` keep their own licenses and notices.
