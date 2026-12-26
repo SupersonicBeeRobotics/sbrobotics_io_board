@@ -1,7 +1,16 @@
-# SB Robotics IO board
+# SB Robotics IO Board
 
-Microcontroller board between the robot computer and the robot's hardware, connected over CAN. It drives the motors and is meant to take over the other base I/O as well, such as the horn and lights. This repository holds its firmware and board design (formerly `sbrobotics_firmware`).
+Firmware and board design of the IO board: the microcontroller between the robot computer and the robot hardware, connected over CAN. It drives the motors and will also control the horn, lights and other I/O on the robot base.
 
-## Current revision
+## Contents
 
-The STM32CubeIDE project and CubeMX configuration target an STM32F103C8. This revision runs one wheel per controller, selecting the wheel identity through GPIO. Core/Src contains the CAN command loop, wheel feedback and driver control. Board contains the original circuit design. The hardware protocol is proprietary CAN. A centralized CANopen controller remains a proposed hardware migration.
+- **Core/**: Firmware sources (CAN command loop, wheel feedback, motor driver control)
+- **Drivers/**: STM32 HAL and CMSIS
+- **Board/**: Circuit design
+- **sbrobotics_firmware.ioc**: STM32CubeMX configuration
+
+## Build
+
+Open the folder in STM32CubeIDE. The target is an STM32F103C8.
+
+> Note: The current revision controls one wheel per board, selected by GPIO, with a custom CAN protocol.
