@@ -30,6 +30,10 @@ bool Board::SetTarget(std::size_t motor, float speed, uint32_t now_us) {
   return motor < motors_.size() && motors_[motor].SetTarget(speed, now_us);
 }
 
+void Board::SetGains(float proportional, float integral) {
+  for (Motor& motor : motors_) motor.SetGains(proportional, integral);
+}
+
 void Board::SetHorn(bool on, uint32_t now_us) {
   horn_ = on;
   last_horn_us_ = now_us;

@@ -34,6 +34,10 @@ class Motor {
   // kCommandTimeoutUs.
   bool SetTarget(float speed, uint32_t now_us);
 
+  void SetGains(float proportional, float integral) {
+    controller_.SetGains(proportional, integral);
+  }
+
   // One control step. dt is in seconds.
   DriveSignals Update(const PulseInput& input, uint32_t now_us, float dt);
 

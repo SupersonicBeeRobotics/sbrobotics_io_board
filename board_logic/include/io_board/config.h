@@ -22,9 +22,10 @@ inline constexpr float kAcceleration = 50.0F;  // rad/s^2, about 4 m/s^2
 // The direction only changes below this speed.
 inline constexpr float kReverseSpeed = 0.5F;
 
-// Duty cycle (0 to 1) per rad/s of error. Tune on the hardware.
-inline constexpr float kProportionalGain = 0.005F;
-inline constexpr float kIntegralGain = 0.03F;
+// Duty cycle (0 to 1) per rad/s of error. Tune on the hardware, the gains can
+// be changed over CANopen while the board runs.
+inline constexpr float kProportionalGain = 0.01F;
+inline constexpr float kIntegralGain = 0.045F;
 
 inline constexpr uint32_t kCommandTimeoutUs = 150'000;
 // Without an edge for this long, the wheel counts as standing.

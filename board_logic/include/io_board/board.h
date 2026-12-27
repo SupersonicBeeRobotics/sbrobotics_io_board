@@ -31,6 +31,8 @@ class Board {
   void ResetFaults();
 
   bool SetTarget(std::size_t motor, float speed, uint32_t now_us);
+  // Speed control of all motors, see SpeedController.
+  void SetGains(float proportional, float integral);
   // Must be repeated like a speed, so the horn cannot get stuck.
   void SetHorn(bool on, uint32_t now_us);
   // Stay as they are when the connection is lost.

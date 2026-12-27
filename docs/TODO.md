@@ -35,7 +35,7 @@ Read from the code in `Core/`. Keep it as the starting point and confirm it on t
 - Stop: low disables the drive.
 - SC pulses: both edges are counted, 90 edges per wheel turn.
 - Command timeout: 150 ms, then speed 0 and brake.
-- Speed table: measured from 0.05 m/s (PWM 1) to 4.4 m/s (PWM 255) at 29.4 V. Use it as the starting value of the PI speed control.
+- Speed table: measured from 0.05 m/s (PWM 1) to 4.4 m/s (PWM 255) at 29.4 V. The new board logic does not need it: it starts from a straight line and the PI control corrects the rest. The simulated drive uses the measured values.
 
 Change in the new logic:
 
@@ -51,15 +51,15 @@ Change in the new logic:
 - [x] PI speed control per motor: anti-windup, output limit, acceleration limit, deadband, safe reversal
 - [x] Speed and relative position from SC pulses. Direction is assumed from the command and must be reported as such
 - [x] Safety: start disabled, explicit enable, command timeout, latched faults, no restart by itself when communication returns
-- [ ] Object dictionary and EDS file
-- [ ] Linux program on `vcan0`, connected to the Gazebo wheels
+- [x] Object dictionary and EDS file (`canopen/`)
+- [x] Linux program on `vcan0`, connected to the Gazebo wheels (`simulated_board/`)
 - [x] Unit tests: control, pulse overflow, limits, direction change, timeout, faults, unit conversion, invalid input
-- [ ] Drive Comb in simulation over CAN
+- [x] Drive Comb in simulation over CAN
 
 ## 2. Blue Pill firmware
 
 - [ ] Build with CMake, Ninja and the ARM GNU Toolchain; flash with ST-Link and OpenOCD
-- [ ] Check flash (64 KB) and RAM (20 KB) with CANopenNode before anything else
+- [x] Check flash (64 KB) and RAM (20 KB) with CANopenNode. Board logic and CANopen need about 14 KB of flash and 5 KB of RAM, without the STM32 HAL
 - [ ] PWM, pulse capture, direction, stop, horn and light outputs
 - [ ] Hardware watchdog, safe behaviour on reset and CAN bus-off
 - [ ] Replace the current CAN filter. It compares only two bits of the message ID, so the front-right board would accept the light frame 0x31 as a speed command
@@ -79,12 +79,12 @@ Wheels off the ground, one step at a time. Never mark a step as passed without r
 
 ## CANopen
 
-- Four axes on one device with standard CiA 402 objects, each axis offset by 0x800. The `canopen_402_driver` package of ROS 2 Lyrical supports this through its channel number.
+- Four axes on one device with standard CiA 402 objects, each axis offset by 0x800.
 - Velocity mode only. Do not claim CiA 402 compliance.
 - Per axis: controlword 0x6040, statusword 0x6041, target velocity 0x60FF, actual velocity 0x606C, position 0x6064.
 - Horn and lights: digital outputs 0x6200.
-- [ ] The package that connects CANopen to `ros2_control` is not in the Lyrical package list. Build it from source, or write a small plugin in `sbrobotics_control`
-- [ ] Calculate the bus load for the final messages
+- [x] The ROS side is a small plugin in `sbrobotics_control`. The general CANopen package for `ros2_control` is not in the Lyrical package list
+- [x] Bus load: at most 115 of 500 kbit/s
 
 ## Pins to settle
 

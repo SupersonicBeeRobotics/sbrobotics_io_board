@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>sbrobotics_simulated_io_board</name>
+  <version>0.1.0</version>
+  <description>The SB Robotics IO board as a Linux program, with CANopen and Gazebo wheels</description>
+  <maintainer email="m.halimi@gmail.com">Mergim Halimi</maintainer>
+  <license>MIT</license>
+  <url type="website">https://robotics.supersonicbee.com</url>
+  <url type="repository">https://github.com/SupersonicBeeRobotics/sbrobotics_io_board</url>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <build_depend>git</build_depend>
+
+  <depend>gz_msgs_vendor</depend>
+  <depend>gz_transport_vendor</depend>
+
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
