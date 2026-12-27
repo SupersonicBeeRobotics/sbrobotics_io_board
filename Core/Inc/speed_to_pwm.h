@@ -26,21 +26,21 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-#ifndef SBROBOTICS_FIRMWARE_CORE_INC_SPEED_TO_PWM_H_
-#define SBROBOTICS_FIRMWARE_CORE_INC_SPEED_TO_PWM_H_
-#include "constants.h"            // for k*
-#include "stl_helper_functions.h" // for std::prev
+#pragma once
 
-#include <cmath>   // for std::abs
-#include <cstdint> // for int Data Types
-#include <map>     // for std::map
+#include "constants.h"             // for k*
+#include "stl_helper_functions.h"  // for std::prev
+
+#include <cmath>    // for std::abs
+#include <cstdint>  // for int Data Types
+#include <map>      // for std::map
 
 /**
  * @brief The SpeedToPWM class provides a lookup table for mapping speed values
  * to PWM values. @todo(jimmyhalimi): This class needs to update to PID Control.
  */
 class SpeedToPWM {
-public:
+ public:
   /**
    * @brief Constructor to initialize the lookup table with speed to PWM
    * mappings.
@@ -107,7 +107,6 @@ public:
     }
   }
 
-private:
+ private:
   std::map<double, int> map_;
 };
-#endif // SBROBOTICS_FIRMWARE_CORE_INC_SPEED_TO_PWM_H_

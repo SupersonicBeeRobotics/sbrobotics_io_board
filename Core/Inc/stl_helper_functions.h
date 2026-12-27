@@ -1,5 +1,4 @@
-#ifndef SBROBOTICS_FIRMWARE_CORE_INC_STL_HELPER_FUNCTIONS_H_
-#define SBROBOTICS_FIRMWARE_CORE_INC_STL_HELPER_FUNCTIONS_H_
+#pragma once
 
 namespace std {
 /**
@@ -31,12 +30,11 @@ struct once_flag {
  * @param args Additional arguments to be passed to the function.
  */
 template <class Callable, class... Args>
-void inline call_once(once_flag &flag, Callable &&f, Args &&...args) {
+void inline call_once(once_flag& flag, Callable&& f, Args&&... args) {
   if (!flag.is_called) {
     f();
     flag.is_called = true;
   }
 }
 
-} // namespace std
-#endif // SBROBOTICS_FIRMWARE_CORE_INC_STL_HELPER_FUNCTIONS_H_
+}  // namespace std

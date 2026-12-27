@@ -26,11 +26,11 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-#ifndef SBROBOTICS_FIRMWARE_INC_WHEEL_H_
-#define SBROBOTICS_FIRMWARE_INC_WHEEL_H_
-#include "constants.h" // for k*
+#pragma once
 
-#include <cstdint> // for int Data Types
+#include "constants.h"  // for k*
+
+#include <cstdint>  // for int Data Types
 
 /**
  * @brief A class representing a wheel
@@ -66,7 +66,7 @@ class Wheel {
     kEnd
   };
 
-public:
+ public:
   /**
    * @brief An enum representing the different commands
    */
@@ -85,7 +85,7 @@ public:
    * @brief A structure representing the properties of a wheel
    */
   using properties = struct Properties {
-  public:
+   public:
     /**
      * @brief Get the receive ID of the wheel
      *
@@ -98,7 +98,7 @@ public:
      *
      * @param command_id The receive ID of the wheel
      */
-    void ReceiveId(const uint8_t &command_id) { this->command_id = command_id; }
+    void ReceiveId(const uint8_t& command_id) { this->command_id = command_id; }
 
     /**
      * @brief Get the transmit ID of the wheel
@@ -112,11 +112,11 @@ public:
      *
      * @param feedback_id The transmit ID of the wheel
      */
-    void TransmitId(const uint8_t &feedback_id) {
+    void TransmitId(const uint8_t& feedback_id) {
       this->feedback_id = feedback_id;
     }
 
-  private:
+   private:
     /**
      * @brief The CAN ID for sending commands to the wheel
      */
@@ -159,7 +159,7 @@ public:
    */
   ~Wheel() = default;
 
-private:
+ private:
   /**
    * @brief Sets the specific properties for the wheel
    *
@@ -167,7 +167,7 @@ private:
    * @return true Setting properties successful
    * @return false Setting properties failed
    */
-  bool EnumToCanId(const Wheel::Wheel_Enum &wheelEnum);
+  bool EnumToCanId(const Wheel::Wheel_Enum& wheelEnum);
 
   /**
    * @brief Determines which wheel this object belongs to
@@ -181,4 +181,3 @@ private:
    */
   properties properties_;
 };
-#endif // SBROBOTICS_FIRMWARE_INC_WHEEL_H_

@@ -27,23 +27,23 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-#ifndef SBROBOTICS_FIRMWARE_CORE_INC_WHEEL_CONTROLLER_H_
-#define SBROBOTICS_FIRMWARE_CORE_INC_WHEEL_CONTROLLER_H_
-#include "stl_helper_functions.h" // for std::call_once and std::once_flag
-#include "wheel.h"                // for Wheel
+#pragma once
 
-#include <cstdint> // for int Data Types
+#include "stl_helper_functions.h"  // for std::call_once and std::once_flag
+#include "wheel.h"                 // for Wheel
+
+#include <cstdint>  // for int Data Types
 
 /**
  * @brief Controls a Wheel object according to messages received over CanBus.
  */
 class WheelController {
-public:
+ public:
   /**
    * @brief Struct that contains the status of the Wheel.
    */
   using WheelStatus = struct WheelStatus {
-  public:
+   public:
     /**
      * @brief Gets the effort value associated with the WheelStatus.
      */
@@ -54,7 +54,7 @@ public:
      *
      * @param effort The effort value to set.
      */
-    void Effort(const uint16_t &effort) { this->effort = effort; }
+    void Effort(const uint16_t& effort) { this->effort = effort; }
 
     /**
      * @brief Gets the position value associated with the WheelStatus.
@@ -66,7 +66,7 @@ public:
      *
      * @param position The position value to set.
      */
-    void Position(const double &position) { this->position = position; }
+    void Position(const double& position) { this->position = position; }
 
     /**
      * @brief Gets the RPM value associated with the WheelStatus.
@@ -78,7 +78,7 @@ public:
      *
      * @param rpm The RPM value to set.
      */
-    void Rpm(const uint16_t &rpm) { this->rpm = rpm; }
+    void Rpm(const uint16_t& rpm) { this->rpm = rpm; }
 
     /**
      * @brief Gets the velocity value associated with the WheelStatus.
@@ -90,9 +90,9 @@ public:
      *
      * @param velocity The velocity value to set.
      */
-    void Velocity(const double &velocity) { this->velocity = velocity; }
+    void Velocity(const double& velocity) { this->velocity = velocity; }
 
-  private:
+   private:
     uint16_t effort{0};
     double position{0.0};
     uint16_t rpm{0};
@@ -110,7 +110,7 @@ public:
    * @param wheel The wheel to be controlled.
    * @return true if initialization was successful, false otherwise.
    */
-  bool Init(const Wheel &wheel);
+  bool Init(const Wheel& wheel);
 
   /**
    * @brief Handles the wheel signal IRQ.
@@ -142,14 +142,14 @@ public:
    * @param direction The direction of the wheel (true for forward, false for
    * backward).
    */
-  void SetDirection(const bool &direction) const;
+  void SetDirection(const bool& direction) const;
 
   /**
    * @brief Sets the speed of the wheel.
    *
    * @param speed The speed of the wheel (in PWM 0-255).
    */
-  void SetSpeed(const uint8_t &speed) const;
+  void SetSpeed(const uint8_t& speed) const;
 
   /**
    * @brief Sets the speed and direction of the wheel.
@@ -158,7 +158,7 @@ public:
    * @param direction The direction of the wheel (true for forward, false for
    * backward).
    */
-  void SetSpeedAndDirection(const uint8_t &speed, const bool &direction) const;
+  void SetSpeedAndDirection(const uint8_t& speed, const bool& direction) const;
 
   /**
    * @brief Gets the current status of the wheel.
@@ -172,30 +172,30 @@ public:
    *
    * @param drive true to drive the wheel, false to stop it.
    */
-  void Drive(const bool &drive) const;
+  void Drive(const bool& drive) const;
 
   /**
    * @brief Destroys the Wheel Controller object.
    */
   ~WheelController() = default;
 
-private:
+ private:
   /**
    * @brief Applies the brake to the wheel.
    *
    * @param brake true to apply the brake, false to release it.
    */
-  void Brake(const bool &brake) const;
+  void Brake(const bool& brake) const;
 
   /**
    * @brief Disables the drive of the wheel.
    *
    * @param kStop true to disable the drive, false to enable it.
    */
-  void Stop(const bool &stop) const;
+  void Stop(const bool& stop) const;
 
   mutable WheelStatus wheel_feedback_status_{};
-  const Wheel *wheel_{nullptr};
+  const Wheel* wheel_{nullptr};
   mutable volatile bool is_reverse_{false};
   mutable uint64_t timeout_{0};
   uint64_t old_time_{0};
@@ -205,4 +205,3 @@ private:
   int64_t delta_signal_counter_{0};
   std::once_flag first_odometry_tick_;
 };
-#endif // SBROBOTICS_FIRMWARE_CORE_INC_WHEEL_CONTROLLER_H_

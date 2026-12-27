@@ -26,20 +26,20 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-#ifndef SBROBOTICS_FIRMWARE_CORE_INC_CAN_WRAPPER_H_
-#define SBROBOTICS_FIRMWARE_CORE_INC_CAN_WRAPPER_H_
-#include "can.h"
-#include "can_packt.h"        // for CanPackt
-#include "speed_to_pwm.h"     // for SpeedToPwm
-#include "wheel_controller.h" // for WheelController::WheelStatus
+#pragma once
 
-#include <cstdint> // for int Data Types
+#include "can.h"
+#include "can_packt.h"         // for CanPackt
+#include "speed_to_pwm.h"      // for SpeedToPwm
+#include "wheel_controller.h"  // for WheelController::WheelStatus
+
+#include <cstdint>  // for int Data Types
 
 /**
  * @brief A wrapper class for the MCP2515 CAN controller
  */
 class CanWrapper {
-public:
+ public:
   /**
    * @brief Construct a new Can Wrapper object
    */
@@ -53,7 +53,7 @@ public:
    * @param receive_id The receive ID for the CAN controller
    * @return true if initialization was successful, false otherwise
    */
-  bool Init(const uint8_t &transmit_id, const uint8_t &receive_id);
+  bool Init(const uint8_t& transmit_id, const uint8_t& receive_id);
 
   /**
    * @brief Reads a message from the CAN bus
@@ -67,7 +67,7 @@ public:
    *
    * @param wheel_status The wheel status data to be sent
    */
-  void FeedbackHandler(const WheelController::WheelStatus &wheel_status);
+  void FeedbackHandler(const WheelController::WheelStatus& wheel_status);
 
   /**
    * @brief Configures the CAN ID filter mask for the given CAN ID
@@ -75,7 +75,7 @@ public:
    * @param canId The CAN ID to configure the filter mask for
    * @return true if the configuration was successful, false otherwise
    */
-  bool ConfigureCanIdFilterMask(const int &canId);
+  bool ConfigureCanIdFilterMask(const int& canId);
 
   /**
    * @brief Returns the latest CAN message received
@@ -118,24 +118,24 @@ public:
    */
   ~CanWrapper() = default;
 
-private:
+ private:
   /**
    * @brief Sets up the MCP2515 CAN controller with the given receive ID
    *
    * @param receive_id The receive ID for the CAN controller
    * @return true if setup was successful, false otherwise
    */
-  bool Setup(const int &receive_id);
+  bool Setup(const int& receive_id);
 
   /**
    * @brief The CanPackt instance for compressed message packing
    */
-  CanPackt *canpressor_{nullptr};
+  CanPackt* canpressor_{nullptr};
 
   /**
    * @brief The SpeedToPWM instance for speed to PWM mapping
    */
-  SpeedToPWM *speedmapper_{nullptr};
+  SpeedToPWM* speedmapper_{nullptr};
 
   /**
    * @brief The latest CAN message received
@@ -148,4 +148,3 @@ private:
    */
   WheelController::WheelStatus wheel_status;
 };
-#endif // SBROBOTICS_FIRMWARE_CORE_INC_CAN_WRAPPER_H_

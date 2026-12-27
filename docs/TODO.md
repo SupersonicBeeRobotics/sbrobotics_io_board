@@ -9,9 +9,41 @@ One Blue Pill (STM32F103C8T6) controls the whole robot base: four motors, the ho
 - Motor drivers: four ZS-X11H V2 with PWM speed, direction, stop and SC speed pulses.
 - PC side: Kvaser Leaf Light v2 through SocketCAN. The Linux driver is `kvaser_usb`.
 - Bare metal, C++17, STM32 HAL. No FreeRTOS without a concrete need.
+- The board logic is shared, not simulator code: the same C++17 source files are compiled for Linux and for the Blue Pill. No STM32 HAL, no heap, no exceptions and no `std::map` in it. CANopenNode itself is C.
+- Code style: Google C++ style with `#pragma once` instead of header guards. Generated STM32CubeMX files stay as they are.
 - Safety is enforced on the board, not in ROS. It does not replace a hardware emergency stop.
 - Kinematics, odometry and navigation stay on the PC.
 - This repository stays the home of the firmware. No separate `comb_firmware`.
+
+## Shared and separate parts
+
+| Part | Blue Pill | Simulation |
+|---|---|---|
+| Board logic: speed control, pulses to speed and position, limits, timeout, faults, horn, lights | shared | shared |
+| ZS-X11H rules: direction, brake and stop levels, order when reversing | shared | shared |
+| CANopen object dictionary | shared | shared |
+| CAN connection | STM32 CAN | SocketCAN on `vcan0` |
+| Inputs and outputs | timers and pins | simulated drives, connected to the Gazebo wheels |
+
+## ZS-X11H behaviour in the current firmware
+
+Read from the code in `Core/`. Keep it as the starting point and confirm it on the hardware.
+
+- PWM: about 10 kHz, 8 bit (0 to 255), on PA10.
+- Direction: high is forward, low is reverse.
+- Brake: high brakes. The current firmware brakes whenever the speed is 0.
+- Stop: low disables the drive.
+- SC pulses: both edges are counted, 90 edges per wheel turn.
+- Command timeout: 150 ms, then speed 0 and brake.
+- Speed table: measured from 0.05 m/s (PWM 1) to 4.4 m/s (PWM 255) at 29.4 V. Use it as the starting value of the PI speed control.
+
+Change in the new logic:
+
+- [ ] Brake has no pins in the table below. Four more outputs are needed, or one shared by all motors
+- [ ] The drive is enabled right after boot. It must start disabled
+- [ ] Direction changes at once, also at speed. Slow down first
+- [ ] The wheels are 6.5 inch, so the radius is 8.255 cm. The current firmware uses 8.5 cm. The new board logic works in rad/s only and the radius stays in ROS. The speed table was measured with 8.5 cm, so convert it with 8.5
+- [ ] The RPM formula gives about 1.5 times the real value. The speed in m/s is not affected
 
 ## 1. Simulated IO board
 

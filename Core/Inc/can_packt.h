@@ -26,13 +26,13 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-#ifndef SBROBOTICS_FIRMWARE_CORE_INC_CAN_PACKT_H_
-#define SBROBOTICS_FIRMWARE_CORE_INC_CAN_PACKT_H_
-#include "can.h"              // for can_frame_t
-#include "wheel_controller.h" // for WheelController::WheelStatus
+#pragma once
 
-#include <cstdint> // for int Data Types
-#include <cstring> // for std::memcpy
+#include "can.h"               // for can_frame_t
+#include "wheel_controller.h"  // for WheelController::WheelStatus
+
+#include <cstdint>  // for int Data Types
+#include <cstring>  // for std::memcpy
 
 /**
  * @brief Defines a bit-field struct to represent the compressed motor status
@@ -51,7 +51,7 @@ using CompressedWheelStatus =
  * @brief A class for packing and unpacking compressed CAN messages
  */
 class CanPackt {
-public:
+ public:
   /**
    * @brief Construct a new Can Packt object
    *
@@ -59,7 +59,7 @@ public:
    * @param receive_id the ID of the receiver node
    */
   CanPackt(uint8_t transmit_id, uint8_t receive_id)
-      : transmit_id_(transmit_id), receive_id_(receive_id){};
+      : transmit_id_(transmit_id), receive_id_(receive_id) {};
 
   /**
    * @brief Packs a compressed wheel status data structure into a CAN frame
@@ -70,7 +70,7 @@ public:
    * @return the packed CAN frame
    */
   template <typename inType, typename outType>
-  outType PackCompressed(const inType &wheel_status) {
+  outType PackCompressed(const inType& wheel_status) {
     static_assert(IS_CAN_DLC(sizeof(inType)),
                   "Struct is larger than CAN message data field size");
 
@@ -97,7 +97,7 @@ public:
    * @return the unpacked wheel status data structure
    */
   template <typename inType, typename outType>
-  outType UnpackCompressed(const inType &can_frame) {
+  outType UnpackCompressed(const inType& can_frame) {
     static_assert(IS_CAN_DLC(sizeof(outType)),
                   "Struct is larger than CAN message data field size");
 
@@ -107,7 +107,7 @@ public:
     return data;
   }
 
-private:
+ private:
   uint8_t transmit_id_{0x00}; /**< The ID of the transmitter node */
   uint8_t receive_id_{0x00};  /**< The ID of the receiver node */
 };
@@ -124,7 +124,7 @@ private:
 template <>
 inline can_frame_t
 CanPackt::PackCompressed<WheelController::WheelStatus, can_frame_t>(
-    const WheelController::WheelStatus &wheel_status) {
+    const WheelController::WheelStatus& wheel_status) {
   static_assert(IS_CAN_DLC(sizeof(CompressedWheelStatus)),
                 "Struct is larger than CAN message data field size");
 
@@ -164,7 +164,7 @@ CanPackt::PackCompressed<WheelController::WheelStatus, can_frame_t>(
 template <>
 inline WheelController::WheelStatus
 CanPackt::UnpackCompressed<can_frame_t, WheelController::WheelStatus>(
-    const can_frame_t &can_frame) {
+    const can_frame_t& can_frame) {
   static_assert(IS_CAN_DLC(sizeof(can_frame_t::buffer)),
                 "Struct is larger than CAN message data field size");
 
@@ -183,4 +183,3 @@ CanPackt::UnpackCompressed<can_frame_t, WheelController::WheelStatus>(
 
   return wheel_status;
 }
-#endif // SBROBOTICS_FIRMWARE_CORE_INC_CAN_PACKT_H_

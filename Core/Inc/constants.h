@@ -26,9 +26,9 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-#ifndef SBROBOTICS_FIRMWARE_CORE_INC_CONSTANTS_H_
-#define SBROBOTICS_FIRMWARE_CORE_INC_CONSTANTS_H_
-#include <math.h> // for M_PI
+#pragma once
+
+#include <math.h>  // for M_PI
 
 namespace internal {
 /**
@@ -78,6 +78,5 @@ constexpr auto kCircumferenceMeters{kCircumference / 100.0};
  * @brief
  */
 constexpr auto kCircumferenceMillimeters{kCircumference * 10.0};
-} // namespace wheel
-} // namespace internal
-#endif // SBROBOTICS_FIRMWARE_CORE_INC_CONSTANTS_H_
+}  // namespace wheel
+}  // namespace internal

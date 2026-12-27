@@ -26,16 +26,16 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-#ifndef SBROBOTICS_FIRMWARE_CORE_INC_IWHEEL_CONTROLLER_H_
-#define SBROBOTICS_FIRMWARE_CORE_INC_IWHEEL_CONTROLLER_H_
-#include "can_wrapper.h"      // for CanWrapper
-#include "wheel_controller.h" // for WheelController
+#pragma once
+
+#include "can_wrapper.h"       // for CanWrapper
+#include "wheel_controller.h"  // for WheelController
 
 /**
  * @brief Interface for a wheel controller.
  */
 class IWheelController {
-public:
+ public:
   /**
    * @brief Construct a new IWheelController object.
    */
@@ -49,7 +49,7 @@ public:
    * @param can_wrapper The CanWrapper object.
    * @return true if initialization is successful, false otherwise.
    */
-  bool Init(WheelController &wheel_controller, CanWrapper &can_wrapper);
+  bool Init(WheelController& wheel_controller, CanWrapper& can_wrapper);
 
   /**
    * @brief Returns the status of the CommandReady flag.
@@ -63,7 +63,7 @@ public:
    *
    * @param flag The value to set the CommandReady flag to.
    */
-  void CommandReady(const bool &flag);
+  void CommandReady(const bool& flag);
 
   /**
    * @brief Returns the status of the FeedbackReady flag.
@@ -77,7 +77,7 @@ public:
    *
    * @param flag The value to set the FeedbackReady flag to.
    */
-  void FeedbackReady(const bool &flag);
+  void FeedbackReady(const bool& flag);
 
   /**
    * @brief Updates the CAN message for the wheel controller.
@@ -124,7 +124,7 @@ public:
    */
   ~IWheelController() = default;
 
-private:
+ private:
   /**
    * @brief Updates the timeout for the wheel controller.
    */
@@ -133,12 +133,12 @@ private:
   /**
    * @brief The WheelController object for the wheel controller.
    */
-  WheelController *wheel_controller_{nullptr};
+  WheelController* wheel_controller_{nullptr};
 
   /**
    * @brief The CanWrapper object for the wheel controller.
    */
-  CanWrapper *can_wrapper_{nullptr};
+  CanWrapper* can_wrapper_{nullptr};
 
   /**
    * @brief Flag for updating the wheel controller.
@@ -150,4 +150,3 @@ private:
    */
   volatile bool feedback_flag_;
 };
-#endif // SBROBOTICS_FIRMWARE_CORE_INC_IWHEEL_CONTROLLER_H_
