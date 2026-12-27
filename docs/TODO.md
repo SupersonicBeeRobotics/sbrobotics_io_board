@@ -40,20 +40,20 @@ Read from the code in `Core/`. Keep it as the starting point and confirm it on t
 Change in the new logic:
 
 - [ ] Brake has no pins in the table below. Four more outputs are needed, or one shared by all motors
-- [ ] The drive is enabled right after boot. It must start disabled
-- [ ] Direction changes at once, also at speed. Slow down first
-- [ ] The wheels are 6.5 inch, so the radius is 8.255 cm. The current firmware uses 8.5 cm. The new board logic works in rad/s only and the radius stays in ROS. The speed table was measured with 8.5 cm, so convert it with 8.5
-- [ ] The RPM formula gives about 1.5 times the real value. The speed in m/s is not affected
+- [x] The drive is enabled right after boot. It must start disabled
+- [x] Direction changes at once, also at speed. Slow down first
+- [x] The wheels are 6.5 inch, so the radius is 8.255 cm. The current firmware uses 8.5 cm. The new board logic works in rad/s only and the radius stays in ROS. The speed table was measured with 8.5 cm, so convert it with 8.5
+- [x] The RPM formula gives about 1.5 times the real value. The speed in m/s is not affected
 
 ## 1. Simulated IO board
 
-- [ ] Board logic without any STM32 code: four motors, horn, lights
-- [ ] PI speed control per motor: anti-windup, output limit, acceleration limit, deadband, safe reversal
-- [ ] Speed and relative position from SC pulses. Direction is assumed from the command and must be reported as such
-- [ ] Safety: start disabled, explicit enable, command timeout, latched faults, no restart by itself when communication returns
+- [x] Board logic without any STM32 code: four motors, horn, lights (`board_logic/`)
+- [x] PI speed control per motor: anti-windup, output limit, acceleration limit, deadband, safe reversal
+- [x] Speed and relative position from SC pulses. Direction is assumed from the command and must be reported as such
+- [x] Safety: start disabled, explicit enable, command timeout, latched faults, no restart by itself when communication returns
 - [ ] Object dictionary and EDS file
 - [ ] Linux program on `vcan0`, connected to the Gazebo wheels
-- [ ] Unit tests: control, pulse overflow, limits, direction change, timeout, faults, unit conversion, invalid input
+- [x] Unit tests: control, pulse overflow, limits, direction change, timeout, faults, unit conversion, invalid input
 - [ ] Drive Comb in simulation over CAN
 
 ## 2. Blue Pill firmware
@@ -101,6 +101,7 @@ Proposal B is preferred: the SC inputs tolerate 5 V, and CAN stays where it is w
 
 ## Measure on the hardware, do not assume
 
+- [ ] Tune the PI values, the acceleration and the braking in `board_logic/include/io_board/config.h`. They are only tested with a simulated drive
 - [ ] SC voltage, polarity and pulses per wheel turn. The current firmware uses 90
 - [ ] Whether the speed input reaches full speed with a 3.3 V PWM signal, and which PWM frequency it accepts
 - [ ] Active level of the direction and stop inputs

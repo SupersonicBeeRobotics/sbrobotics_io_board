@@ -4,6 +4,7 @@ Firmware and board design of the IO board: the microcontroller between the robot
 
 ## Contents
 
+- **board_logic/**: New board logic, shared by the Blue Pill and the simulated IO board. Not used by `Core/` yet
 - **Core/**: Firmware sources (CAN command loop, wheel feedback, motor driver control)
 - **Drivers/**: STM32 HAL and CMSIS
 - **Board/**: Circuit design
